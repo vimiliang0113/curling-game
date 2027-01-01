@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>冰壶游戏</title>
+<style>
+body{font-family:system-ui,sans-serif;text-align:center;background:#eaf6fb;color:#123;margin:0;padding:20px}
+canvas{background:linear-gradient(#ffffff,#dff3fb);border:3px solid #7db8d6;border-radius:18px;touch-action:none;max-width:95vw}
+button{font-size:16px;padding:8px 18px;border:0;border-radius:999px;background:#1677a8;color:#fff;cursor:pointer}
+</style>
+</head>
+<body>
+<h1>🥌 冰壶游戏</h1>
+<p>按住冰壶向后拖动瞄准，松手投出。越接近靶心分数越高，共 5 投。</p>
+<p id="info">第 1 投 · 总分 0</p>
+<canvas id="game" width="420" height="640"></canvas>
+<p><button id="reset">重新开始</button></p>
+<script>
+const c=document.getElementById('game'),x=c.getContext('2d'),info=document.getElementById('info');
+const target={x:210,y:115};
+let stone,throws,total,drag=null,moving=false,finished=false;
+function reset(){stone={x:210,y:560,vx:0,vy:0};throws=1;total=0;moving=false;finished=false;draw();update('拖动冰壶投出第一壶');}
+function update(msg){info.textContent='第 '+Math.min(throws,5)+' 投 · 总分 '+total+(msg?' · '+msg:'');}
+function ring(r,color){x.beginPath();x.arc(target.x,target.y,r,0,7);x.fillStyle=color;x.fill();}
+function draw(){
+x.clearRect(0,0,420,640);
+x.strokeStyle='#b9dcea';for(let y=40;y<640;y+=60){x.beginPath();x.moveTo(0,y);x.lineTo(420,y);x.stroke();}
+ring(88,'#2f7fc4');ring(62,'#fff');ring(38,'#e14b4b');ring(15,'#fff');
+x.fillStyle='#123';x.beginPath();x.arc(target.x,target.y,3,0,7);x.fill();
+if(drag){x.strokeStyle='#e14b4b';x.lineWidth=3;x.setLineDash([6,5]);x.beginPath();x.moveTo(stone.x,stone.y);x.lineTo(stone.x+(stone.x-drag.x),stone.y+(stone.y-drag.y));x.stroke();x.setLineDash([]);}
+x.beginPath();x.arc(stone.x,stone.y,24,0,7);x.fillStyle='#8d9aa5';x.fill();x.lineWidth=4;x.strokeStyle='#54636e';x.stroke();
+x.beginPath();x.arc(stone.x,stone.y,13,0,7);x.fillStyle='#d93636';x.fill();
+x.fillStyle='#fff';x.fillRect(stone.x-11,stone.y-3,22,6);
+}
+function pos(e){const r=c.getBoundingClientRect();return{x:(e.clientX-r.left)*420/r.width,y:(e.clientY-r.top)*640/r.height};}
+c.addEventListener('pointerdown',e=>{if(moving||finished)return;const p=pos(e);if(Math.hypot(p.x-stone.x,p.y-stone.y)<45){drag=p;c.setPointerCapture(e.pointerId);}});
+c.addEventListener('pointermove',e=>{if(drag){drag=pos(e);draw();}});
+c.addEventListener('pointerup',()=>{
+if(!drag)return;
+stone.vx=(stone.x-drag.x)/7;stone.vy=(stone.y-drag.y)/7;drag=null;
+if(Math.hypot(stone.vx,stone.vy)<1){draw();return;}
+moving=true;requestAnimationFrame(step);
+});
+function step(){
+stone.x+=stone.vx;stone.y+=stone.vy;stone.vx*=.985;stone.vy*=.985;
+if(stone.x<26||stone.x>394)stone.vx*=-.7;
+stone.x=Math.max(26,Math.min(394,stone.x));
+draw();
+if(Math.hypot(stone.vx,stone.vy)>.12&&stone.y>-30){requestAnimationFrame(step);return;}
+moving=false;
+const d=Math.hypot(stone.x-target.x,stone.y-target.y);
+const score=d<=15?10:d<=38?7:d<=62?4:d<=88?2:0;
+total+=score;
+if(throws>=5){finished=true;update('本投 '+score+' 分，游戏结束');return;}
+throws++;update('本投 '+score+' 分');
+setTimeout(()=>{stone={x:210,y:560,vx:0,vy:0};draw();},900);
+}
+document.getElementById('reset').onclick=reset;
+reset();
+</script>
+</body>
+</html>
