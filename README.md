@@ -31,3 +31,10 @@ MIT
 
 - `vendor/makefun-game.ts` — official make.fun kit library, byte-identical
 - `serve.ts` — local server: `node serve.ts` then http://localhost:8080
+
+## v2 improvements
+- Shot calls (Draw / Guard / Takeout), live curl preview, and plain-language feedback after every player stone.
+- Lantern-lit ice, glowing house, stone trails, collision particles, sweep feedback, WebAudio clicks.
+- 4 ends, 4 stones per side, hammer rules, blank ends, scoreboard, stone pips, end/match overlays.
+- Rival difficulty levels with draw/guard/takeout decisions based on house position.
+- Keyboard aim/throw/sweep, touch support, visible focus, aria-live messages, reduced-motion support, sound toggle, undo throw.
