@@ -33,8 +33,9 @@ MIT
 - `serve.ts` — local server: `node serve.ts` then http://localhost:8080
 
 ## v2 improvements
-- Shot calls (Draw / Guard / Takeout), live curl preview, and plain-language feedback after every player stone.
-- Lantern-lit ice, glowing house, stone trails, collision particles, sweep feedback, WebAudio clicks.
+- Shot calls (Draw / Guard / Takeout) set power, curl and aim in one tap; the dotted arc previews the curl live and stops at first contact.
+- Plain-language landing feedback after every player stone: distance from the button and current rank in the house.
+- Lantern-lit ice, glowing house, stone trails, collision particles, sweep brush particles, WebAudio throw/click/score sounds.
 - 4 ends, 4 stones per side, hammer rules, blank ends, scoreboard, stone pips, end/match overlays.
-- Rival difficulty levels with draw/guard/takeout decisions based on house position.
-- Keyboard aim/throw/sweep, touch support, visible focus, aria-live messages, reduced-motion support, sound toggle, undo throw.
+- Three rival difficulty levels; the rival draws, guards, or calls the takeout based on house position.
+- Keyboard aim/throw/sweep, touch support, visible focus, aria-live messages, reduced-motion support, sound toggle, undo throw. Single file, zero dependencies.
